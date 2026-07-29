@@ -1,373 +1,1333 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aman Bashir — Senior React Native & Next.js Engineer</title>
-<meta name="description" content="Aman Bashir — Senior React Native & Next.js Engineer specializing in Three.js / WebGL 3D web experiences. Berlin/Hamburg, EU Blue Card eligible.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23DA7756%22/><text x=%2250%22 y=%2266%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22%23FAF6F1%22 font-family=%22Georgia,serif%22>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>
-  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<style>
-  :root{
-    --cream:#FAF6F1;
-    --cream-2:#F3ECE3;
-    --ink:#2B2521;
-    --ink-soft:#5C534B;
-    --accent:#DA7756;
-    --accent-dark:#C05F3C;
-    --line:#E7DDD0;
-    --radius:18px;
-    --maxw:920px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:'Fraunces',Georgia,serif;
-    font-weight:500;
-    letter-spacing:-0.01em;
-    margin:0;
-    color:var(--ink);
-  }
-  a{color:inherit;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
-
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(250,246,241,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{
-    display:flex;align-items:center;justify-content:space-between;
-    padding-top:16px;padding-bottom:16px;
-  }
-  .logo{
-    font-family:'Fraunces',Georgia,serif;
-    font-size:19px;font-weight:600;
-    text-decoration:none;
-    display:flex;align-items:center;gap:10px;
-  }
-  .logo .mark{
-    width:30px;height:30px;border-radius:9px;
-    background:var(--accent);color:var(--cream);
-    display:flex;align-items:center;justify-content:center;
-    font-size:15px;font-weight:600;
-  }
-  .navlinks{display:flex;gap:28px;font-size:14.5px;}
-  .navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .15s;}
-  .navlinks a:hover{color:var(--accent-dark);}
-
-  header.hero{padding:96px 0 72px;}
-  .eyebrow{
-    display:inline-block;font-size:13px;letter-spacing:.06em;
-    text-transform:uppercase;color:var(--accent-dark);
-    background:var(--cream-2);border:1px solid var(--line);
-    padding:6px 14px;border-radius:999px;margin-bottom:26px;
-  }
-  h1.name{font-size:clamp(38px,6vw,58px);line-height:1.08;}
-  .headline{
-    font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);
-    max-width:640px;margin-top:20px;
-  }
-  .meta-row{
-    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 16px;
-    font-size:14px;color:var(--ink-soft);
-  }
-  .meta-row span{display:inline-flex;align-items:center;gap:6px;}
-  .cta-row{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;}
-  .btn{
-    display:inline-block;text-decoration:none;
-    padding:13px 26px;border-radius:12px;
-    font-size:14.5px;font-weight:500;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .btn-primary{background:var(--accent);color:#fff;}
-  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);}
-  .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line);}
-  .btn-secondary:hover{border-color:var(--accent);color:var(--accent-dark);}
-
-  section{padding:64px 0;border-top:1px solid var(--line);}
-  .section-head{margin-bottom:36px;}
-  .kicker{
-    font-size:13px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--accent-dark);font-weight:600;margin-bottom:10px;display:block;
-  }
-  h2.section-title{font-size:clamp(26px,3.4vw,32px);}
-
-  .about-text p{max-width:680px;color:var(--ink-soft);font-size:16.5px;margin:0 0 18px;}
-  .stack-line{
-    margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);
-    font-size:14.5px;color:var(--ink-soft);
-  }
-  .stack-line b{color:var(--ink);font-weight:600;}
-
-  .job{
-    display:grid;grid-template-columns:180px 1fr;gap:24px;
-    padding:26px 0;border-bottom:1px solid var(--line);
-  }
-  .job:last-child{border-bottom:none;}
-  .job-date{color:var(--ink-soft);font-size:13.5px;padding-top:4px;}
-  .job-title{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:500;}
-  .job-org{color:var(--accent-dark);font-size:14.5px;margin-top:4px;font-weight:500;}
-  .job-desc{color:var(--ink-soft);font-size:15px;margin-top:12px;max-width:600px;}
-  .job-desc ul{margin:0;padding-left:18px;}
-  .job-desc li{margin-bottom:6px;}
-
-  .pill-group{display:flex;flex-wrap:wrap;gap:10px;}
-  .pill{
-    background:var(--cream-2);border:1px solid var(--line);
-    padding:9px 16px;border-radius:999px;font-size:14px;color:var(--ink);
-  }
-  .pill.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px;}
-  .skills-cols h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:600;margin-bottom:14px;font-family:'Inter',sans-serif;}
-
-  .edu-card{
-    background:var(--cream-2);border:1px solid var(--line);
-    border-radius:var(--radius);padding:28px 30px;
-  }
-  .edu-title{font-family:'Fraunces',Georgia,serif;font-size:19px;}
-  .edu-sub{color:var(--accent-dark);font-size:14.5px;margin-top:4px;font-weight:500;}
-  .edu-date{color:var(--ink-soft);font-size:13.5px;margin-top:2px;}
-  .edu-desc{color:var(--ink-soft);font-size:15px;margin-top:14px;max-width:640px;}
-
-  .contact-card{
-    background:var(--ink);color:var(--cream);
-    border-radius:24px;padding:56px 44px;text-align:center;
-  }
-  .contact-card h2{color:var(--cream);}
-  .contact-card p{color:#D9D0C5;font-size:16px;max-width:480px;margin:14px auto 30px;}
-  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
-  .contact-links .btn-primary{background:var(--accent);}
-  .contact-links .btn-secondary{border-color:#4A423B;color:var(--cream);}
-  .contact-links .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
-
-  footer{padding:32px 0 48px;text-align:center;color:var(--ink-soft);font-size:13.5px;}
-
-  @media (max-width:640px){
-    .navlinks{display:none;}
-    .job{grid-template-columns:1fr;gap:6px;}
-    .skills-cols{grid-template-columns:1fr;}
-    .contact-card{padding:40px 24px;border-radius:18px;}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
 </head>
 <body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+:root {
+--bg:#08090A; --bg2:#0B0D0E; --bg3:#0E1012; --bg4:#121517;
+--fg:#F2EEE7; --fgHi:#FFFFFF; --soft:#C9C6C1; --mut:#9A9C9E; --mut2:#8A8D90; --dim:#63666A; --faint:#3E4144;
+--acc:#FF6A1F; --accHi:#FF8A52;
+--l045:rgba(242,238,231,.045); --l055:rgba(242,238,231,.055); --l06:rgba(242,238,231,.06);
+--l08:rgba(242,238,231,.08); --l1:rgba(242,238,231,.1); --l13:rgba(242,238,231,.13);
+--l14:rgba(242,238,231,.14); --l16:rgba(242,238,231,.16); --l18:rgba(242,238,231,.18);
+--l2:rgba(242,238,231,.2); --l28:rgba(242,238,231,.28); --l3:rgba(242,238,231,.3);
+--l42:rgba(242,238,231,.42); --l55:rgba(242,238,231,.55);
+--s1:rgba(8,9,10,.1); --s45:rgba(8,9,10,.45); --s6:rgba(8,9,10,.6); --s72:rgba(8,9,10,.72);
+--s8:rgba(8,9,10,.8); --s9:rgba(8,9,10,.9); --s92:rgba(8,9,10,.92); --s97:rgba(8,9,10,.97);
+--a07:rgba(255,106,31,.07); --a08:rgba(255,106,31,.08); --a14:rgba(255,106,31,.14);
+--a15:rgba(255,106,31,.15); --a25:rgba(255,106,31,.25); --a35:rgba(255,106,31,.35);
+--a4:rgba(255,106,31,.4); --a5:rgba(255,106,31,.5); --a55:rgba(255,106,31,.55); --a6:rgba(255,106,31,.6);
+}
+:root[data-theme="light"] {
+--bg:#F5F2EB; --bg2:#EFEBE2; --bg3:#E8E3D8; --bg4:#DFD9CB;
+--fg:#131412; --fgHi:#000000; --soft:#3B3D39; --mut:#54575A; --mut2:#63666A; --dim:#6E7175; --faint:#8C8C85;
+--acc:#CC4A08; --accHi:#A03A06;
+--l045:rgba(19,20,18,.07); --l055:rgba(19,20,18,.08); --l06:rgba(19,20,18,.05);
+--l08:rgba(19,20,18,.12); --l1:rgba(19,20,18,.14); --l13:rgba(19,20,18,.16);
+--l14:rgba(19,20,18,.18); --l16:rgba(19,20,18,.2); --l18:rgba(19,20,18,.24);
+--l2:rgba(19,20,18,.26); --l28:rgba(19,20,18,.3); --l3:rgba(19,20,18,.34);
+--l42:rgba(19,20,18,.45); --l55:rgba(19,20,18,.6);
+--s1:rgba(245,242,235,.15); --s45:rgba(245,242,235,.55); --s6:rgba(245,242,235,.7); --s72:rgba(245,242,235,.78);
+--s8:rgba(245,242,235,.86); --s9:rgba(245,242,235,.92); --s92:rgba(245,242,235,.94); --s97:rgba(245,242,235,.97);
+--a07:rgba(204,74,8,.07); --a08:rgba(204,74,8,.09); --a14:rgba(204,74,8,.16);
+--a15:rgba(204,74,8,.16); --a25:rgba(204,74,8,.22); --a35:rgba(204,74,8,.35);
+--a4:rgba(204,74,8,.4); --a5:rgba(204,74,8,.5); --a55:rgba(204,74,8,.55); --a6:rgba(204,74,8,.6);
+}
+html, body { transition: background-color 420ms cubic-bezier(.2,.8,.2,1), color 420ms cubic-bezier(.2,.8,.2,1); }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+* { box-sizing: border-box; }
+a { color: var(--acc); text-decoration: none; }
+a:hover { color: var(--accHi); }
+::selection { background: var(--acc); color: var(--bg); }
+@keyframes caret { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes flow { to { stroke-dashoffset: -24 } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { animation-duration: .001ms !important; transition-duration: .001ms !important } }
+</style>
+</helmet>
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo"><span class="mark">A</span>Aman Bashir</a>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
+<div style="position:fixed;top:0;left:0;right:0;z-index:90;pointer-events:none">
+<div ref="{{ navRef }}" style="pointer-events:auto;border-bottom:1px solid transparent;transition:background 400ms cubic-bezier(.2,.8,.2,1),border-color 400ms ease,backdrop-filter 400ms ease">
+<div style="max-width:1512px;margin:0 auto;padding:0 clamp(20px,4vw,72px);height:68px;display:flex;align-items:center;gap:40px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;color:var(--fg)">
+<span style="width:9px;height:9px;background:var(--acc);display:block;border-radius:1px"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);white-space:nowrap">[ Aman Bashir ]</span>
+</a>
+<nav style="display:none;gap:4px;margin-left:auto;align-items:center" ref="{{ navLinksRef }}">
+<a href="#work" data-spy="work" style="font-size:13.5px;color:var(--mut);padding:8px 14px;border-radius:6px;transition:color 160ms ease,background 160ms ease" style-hover="color:var(--fg);background:var(--l06)">Work</a>
+<a href="#engineering" data-spy="engineering" style="font-size:13.5px;color:var(--mut);padding:8px 14px;border-radius:6px;transition:color 160ms ease,background 160ms ease" style-hover="color:var(--fg);background:var(--l06)">Engineering</a>
+<a href="#about" data-spy="about" style="font-size:13.5px;color:var(--mut);padding:8px 14px;border-radius:6px;transition:color 160ms ease,background 160ms ease" style-hover="color:var(--fg);background:var(--l06)">About</a>
+<a href="#writing" data-spy="writing" style="font-size:13.5px;color:var(--mut);padding:8px 14px;border-radius:6px;transition:color 160ms ease,background 160ms ease" style-hover="color:var(--fg);background:var(--l06)">Writing</a>
+<a href="#contact" data-spy="contact" style="font-size:13.5px;color:var(--mut);padding:8px 14px;border-radius:6px;transition:color 160ms ease,background 160ms ease" style-hover="color:var(--fg);background:var(--l06)">Contact</a>
 </nav>
+<button type="button" onClick="{{ toggleTheme }}" ref="{{ themeBtnRef }}" aria-label="Switch theme" style="margin-left:auto;display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--l14);color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:100px;cursor:pointer;min-height:36px;transition:border-color 200ms ease,color 200ms ease">
+<span style="position:relative;display:block;width:22px;height:11px;border-radius:100px;border:1px solid var(--l18)">
+<span ref="{{ themeDotRef }}" style="position:absolute;top:1px;left:1px;width:7px;height:7px;border-radius:100px;background:var(--acc);transition:transform 380ms cubic-bezier(.34,1.4,.5,1)"></span>
+</span>
+<span ref="{{ themeLabelRef }}">Dark</span>
+</button>
+<a href="#contact" data-cta="1" style="white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);border:1px solid var(--l18);padding:9px 16px;border-radius:100px;transition:border-color 200ms ease,color 200ms ease,background 200ms ease" style-hover="border-color:var(--acc);color:var(--acc);background:var(--a08)">Let's work together</a>
+<button type="button" aria-label="Open index" onClick="{{ toggleMenu }}" ref="{{ menuBtnRef }}" style="display:none;align-items:center;gap:10px;background:transparent;border:1px solid var(--l18);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 8px 9px 14px;border-radius:100px;cursor:pointer;min-height:38px">
+<span ref="{{ menuLabelRef }}">Index</span>
+<span style="display:flex;flex-direction:column;gap:3px;padding:0 6px">
+<span ref="{{ bar1Ref }}" style="display:block;width:14px;height:1px;background:var(--fg);transition:transform 320ms cubic-bezier(.2,.8,.2,1)"></span>
+<span ref="{{ bar2Ref }}" style="display:block;width:14px;height:1px;background:var(--acc);transition:transform 320ms cubic-bezier(.2,.8,.2,1)"></span>
+</span>
+</button>
+</div>
+<div style="height:1px;background:var(--l08)">
+<div ref="{{ progressRef }}" style="height:1px;width:0%;background:var(--acc)"></div>
+</div>
+</div>
+</div>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Open to work · Berlin &amp; Hamburg</span>
-    <h1 class="name">Aman Bashir</h1>
-    <p class="headline">Senior React Native &amp; Next.js Engineer — specializing in Three.js / WebGL 3D web experiences. EU Blue Card eligible.</p>
-    <div class="meta-row">
-      <span>📍 Berlin Metropolitan Area</span>
-      <span>·</span>
-      <span>8+ years experience</span>
-      <span>·</span>
-      <span>On-site · Hybrid · Remote</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:hi@amanbashir.space">Get in touch</a>
-      <a class="btn btn-secondary" href="https://www.linkedin.com/in/bashiraman/" target="_blank" rel="noopener">View LinkedIn</a>
-    </div>
-  </div>
-</header>
+<div id="top" style="position:relative;min-height:min(94svh,940px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(24px,3.6vh,44px);padding:108px clamp(20px,4vw,72px) clamp(32px,4.5vh,56px);max-width:1512px;margin:0 auto;overflow:hidden">
+<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,var(--l045) 0 1px,transparent 1px 12.5%)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(to right,var(--a5),var(--l06) 40%,transparent)"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:20px 24px;align-items:baseline;justify-content:space-between">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);line-height:2">
+<div style="color:var(--fg)">Senior Product Engineer · Technical Lead</div>
+<div>Available for selected work — 2026</div>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:2">
+<div>Berlin, Germany — Remote / Hybrid</div>
+<div><span style="color:var(--acc)">●</span> Currently: Software Engineer, Technyx Systems</div>
+</div>
+</div>
+<h1 ref="{{ heroRef }}" style="position:relative;align-self:center;margin:0;font-size:clamp(38px,7.4vw,112px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:23ch;text-wrap:balance">
+<span data-depth="14" style="display:inline-block">Cross-platform</span> <span data-depth="8" style="display:inline-block">apps</span> <span data-depth="22" style="display:inline-block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em">that ship.</span><br />
+<span data-depth="6" style="display:inline-block;color:var(--dim)">3D</span> <span data-depth="12" style="display:inline-block;color:var(--dim)">experiences</span> <span data-depth="18" style="display:inline-block;color:var(--fg)">most teams outsource.</span>
+</h1>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,3vw,64px);align-items:end">
+<p style="margin:0;max-width:46ch;font-size:clamp(15px,1.25vw,18.5px);line-height:1.65;color:var(--mut);text-wrap:pretty">Eight years building React Native and Next.js products end-to-end, from government-grade platforms in the UAE to interactive 3D interfaces in Three.js and WebGL. <span style="color:var(--fg)">Now based in Berlin.</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<a href="#work" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;padding:14px 22px;border-radius:100px;will-change:transform" style-hover="background:var(--fgHi)">See selected work <span style="font-family:'JetBrains Mono',monospace">→</span></a>
+<a href="#contact" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-size:14px;font-weight:500;padding:14px 22px;border-radius:100px;border:1px solid var(--l18);will-change:transform" style-hover="border-color:var(--a6);color:var(--acc)">Work with me</a>
+<div style="display:flex;gap:18px;margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+<a href="#" style="color:var(--dim);transition:color 160ms ease" style-hover="color:var(--fg)">#[MISSING: resume PDF]</a>
+<a href="https://www.linkedin.com/in/bashiraman/" target="_blank" rel="noopener" style="color:var(--dim);transition:color 160ms ease" style-hover="color:var(--fg)">LinkedIn</a>
+<a href="#" style="color:var(--dim);transition:color 160ms ease" style-hover="color:var(--fg)">#[MISSING: GitHub]</a>
+</div>
+</div>
+</div>
+</div>
 
-<section id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">About</span>
-      <h2 class="section-title">Building products at the edge of frontend and 3D</h2>
-    </div>
-    <div class="about-text">
-      <p>Senior software engineer with 8+ years building React Native apps and Next.js platforms shipped for clients including DCT Abu Dhabi (UAE government) and international startups across MENA. Specialist in 3D web experiences — Three.js, WebGL, PixiJS — a combination very few engineers bring to a product team.</p>
-      <p>On the backend, extensive experience with Laravel and MySQL: RESTful APIs, admin dashboards, reporting tools, and background processing systems. Comfortable leading small engineering teams and delivering independently without supervision in fast-moving product environments.</p>
-      <p>Actively relocating to Berlin or Hamburg — open to Senior Frontend, React Native, or Full-Stack roles at product companies in either city.</p>
-    </div>
-    <div class="stack-line">
-      <b>Core stack —</b> React Native · Next.js · TypeScript · Three.js · WebGL · Node.js · Laravel · Docker · AWS · Azure
-    </div>
-  </div>
+<section style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline;margin-bottom:clamp(40px,6vh,72px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)">02 — Track record</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--dim)">// Delivered for DCT (UAE gov) · Mofaic (Dubai gov) · MENA startups</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--l08)">
+<div data-reveal="1" style="background:var(--bg);padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Years shipping</div>
+<div style="font-size:clamp(48px,5.5vw,76px);line-height:.85;letter-spacing:-.04em;font-weight:600">8+</div>
+<div style="height:2px;background:var(--l1)"><div style="height:2px;width:78%;background:var(--acc)"></div></div>
+<div style="font-size:14px;color:var(--mut);line-height:1.55">From first commit at Technyx Systems to owning a government-grade platform end to end.</div>
+</div>
+<div data-reveal="1" style="background:var(--bg);padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Products in production</div>
+<div style="font-size:clamp(48px,5.5vw,76px);line-height:.85;letter-spacing:-.04em;font-weight:600">10+</div>
+<div style="display:flex;gap:4px;align-items:flex-end;height:26px">
+<div style="flex:1;height:40%;background:var(--l16)"></div><div style="flex:1;height:65%;background:var(--l16)"></div><div style="flex:1;height:50%;background:var(--acc)"></div><div style="flex:1;height:90%;background:var(--l16)"></div><div style="flex:1;height:72%;background:var(--l16)"></div><div style="flex:1;height:100%;background:var(--acc)"></div><div style="flex:1;height:58%;background:var(--l16)"></div>
+</div>
+<div style="font-size:14px;color:var(--mut);line-height:1.55">React Native and Next.js apps across healthcare, fintech and content platforms.</div>
+</div>
+<div data-reveal="1" style="background:var(--bg);padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Engineers led</div>
+<div style="font-size:clamp(48px,5.5vw,76px);line-height:.85;letter-spacing:-.04em;font-weight:600">5</div>
+<div style="display:flex;gap:5px;flex-wrap:wrap;max-width:150px">
+<div style="width:9px;height:9px;border-radius:100px;background:var(--acc)"></div><div style="width:9px;height:9px;border-radius:100px;background:var(--acc)"></div><div style="width:9px;height:9px;border-radius:100px;background:var(--acc)"></div><div style="width:9px;height:9px;border-radius:100px;background:var(--acc)"></div><div style="width:9px;height:9px;border-radius:100px;background:var(--acc)"></div>
+</div>
+<div style="font-size:14px;color:var(--mut);line-height:1.55">Currently leading a team of five engineers at Technyx Systems.</div>
+</div>
+<div data-reveal="1" style="background:var(--bg);padding:clamp(24px,3vw,40px) clamp(20px,2.5vw,36px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Measured outcome</div>
+<div style="font-size:clamp(48px,5.5vw,76px);line-height:.85;letter-spacing:-.04em;font-weight:600;color:var(--acc)">—</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.1em">#[MISSING: quantified outcome — no metrics recorded yet]</div>
+<div style="font-size:14px;color:var(--mut);line-height:1.55">Real deltas (performance, adoption, retention) haven't been captured for these projects yet.</div>
+</div>
+</div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Experience</span>
-      <h2 class="section-title">Where I've worked</h2>
-    </div>
+<section id="work" style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px) 0">
+<div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(48px,8vh,96px)">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">03 — Selected work</div>
+<h2 style="margin:0;font-size:clamp(34px,5.5vw,80px);line-height:.95;letter-spacing:-.04em;font-weight:600;max-width:20ch">Three projects, <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--mut)">told properly.</span></h2>
+</div>
+<p style="margin:0;max-width:32ch;font-size:15px;line-height:1.6;color:var(--mut)">Open any one to read the full case study — context, constraints, architecture, outcome.</p>
+</div>
 
-    <div class="job">
-      <div class="job-date">Oct 2021 — Present</div>
-      <div>
-        <div class="job-title">Software Engineer</div>
-        <div class="job-org">Technyx Systems · Karachi, Pakistan (on-site)</div>
-        <div class="job-desc">
-          <ul>
-            <li>Led development of 10+ production React Native and Next.js applications across healthcare, fintech, and content platforms, managing a team of 5 engineers.</li>
-            <li>Built Foode, a food discovery and social platform, and Opsis, an AI-powered nutrition app for athletes with Bluetooth device integration and AI-driven macro analysis — both delivered for Eike Consultancy.</li>
-            <li>Built a 3D interactive world map of Abu Dhabi for DCT (Department of Culture &amp; Tourism, UAE government) using Three.js and React Three Fiber, with custom camera controls, panning, dolly effects, and animated model loading. Also delivered the DCT mobile app and website.</li>
-            <li>Developed a particle-system proof of concept with React Three Fiber — 3D models dissolving into particle meshes on scroll via noise effects and reforming into new objects.</li>
-            <li>Worked full-stack: React Native (Expo), Next.js, TypeScript, Node.js, Three.js, WebGL, AWS, Azure, Docker.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<article data-reveal="1" style="padding-bottom:clamp(64px,9vh,120px)">
+<div onClick="{{ openCase }}" data-case="0" data-proj="01" style="position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:var(--bg3);border:1px solid var(--l08);cursor:pointer">
+<image-slot id="work-01" shape="rect" placeholder="DCT 3D world map — hero visual"></image-slot>
+<div style="position:absolute;left:0;top:0;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--fg);background:var(--s6);backdrop-filter:blur(8px);pointer-events:none">01 / 3D PLATFORM — GOVERNMENT</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(24px,4vw,64px);padding-top:32px">
+<div>
+<h3 onClick="{{ openCase }}" data-case="0" style="margin:0 0 16px;font-size:clamp(28px,3.6vw,52px);line-height:1.02;letter-spacing:-.035em;font-weight:600;cursor:pointer;transition:color 200ms ease" style-hover="color:var(--acc)">Abu Dhabi in 3D — DCT interactive world map</h3>
+<p style="margin:0;max-width:44ch;font-size:16px;line-height:1.65;color:var(--mut)">The Department of Culture &amp; Tourism (Abu Dhabi, UAE government) wanted Abu Dhabi rendered as an explorable 3D world, not a flat map. I built a real-time 3D map in Three.js and React Three Fiber, with custom camera controls — panning, dolly moves, animated model loading — plus the accompanying DCT mobile app and website. Delivered through an agency chain: Technyx Systems → Create Media Group → DCT.</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;align-content:start;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;line-height:1.9">
+<div><div style="color:var(--dim);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px">Role</div><div style="color:var(--fg)">Engineer, Technyx Systems<br />(via Create Media Group)</div></div>
+<div><div style="color:var(--dim);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px">Stack</div><div style="color:var(--fg)">Three.js · React Three Fiber<br />WebGL · Next.js · React Native</div></div>
+<div><div style="color:var(--dim);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px">Outcome</div><div style="color:var(--acc)">#[MISSING: outcome<br />metric / live link]</div></div>
+<div style="align-self:end"><a href="#" onClick="{{ openCase }}" data-case="0" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--a4);padding-bottom:4px">Read case study →</a></div>
+</div>
+</div>
+</article>
 
-    <div class="job">
-      <div class="job-date">Aug 2020 — Sep 2021</div>
-      <div>
-        <div class="job-title">Mobile Developer</div>
-        <div class="job-org">Technyx Systems</div>
-        <div class="job-desc">
-          <ul>
-            <li>Shipped production React Native applications across healthcare, fintech, and content verticals.</li>
-            <li>Key delivery: Mofaic, a Dubai government-level business attestation platform handling official document verification workflows for UAE-based companies, built to enterprise specification.</li>
-            <li>Owned architecture decisions, code reviews, security assessments, and cross-device (iOS/Android) compatibility testing. Stack: React Native, Redux, TypeScript, REST APIs.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<article data-reveal="1" style="border-top:1px solid var(--l08);padding:clamp(48px,7vh,96px) 0 clamp(64px,9vh,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(32px,5vw,80px);align-items:center">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-bottom:24px">02 / MOBILE — GOVERNMENT</div>
+<h3 onClick="{{ openCase }}" data-case="1" style="margin:0 0 20px;font-size:clamp(28px,3.6vw,52px);line-height:1.02;letter-spacing:-.035em;font-weight:600;cursor:pointer;transition:color 200ms ease" style-hover="color:var(--acc)">Mofaic — government-grade document attestation</h3>
+<p style="margin:0 0 28px;max-width:42ch;font-size:16px;line-height:1.65;color:var(--mut)">A Dubai government-level platform handling official business-attestation and document-verification workflows for UAE companies, built to enterprise specification with strict security and compatibility requirements. I owned the full mobile lifecycle: architecture, code reviews, security assessments, and cross-device testing.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--l14);padding:6px 11px;border-radius:100px">React Native</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--l14);padding:6px 11px;border-radius:100px">Redux</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--l14);padding:6px 11px;border-radius:100px">TypeScript</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--l14);padding:6px 11px;border-radius:100px">REST APIs</span>
+</div>
+<div style="display:flex;gap:32px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.8">
+<div><div style="color:var(--dim);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px">Role</div><div>Mobile Developer · full lifecycle owner</div></div>
+<div><div style="color:var(--dim);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px">Outcome</div><div style="color:var(--acc)">#[MISSING: outcome metric — may be under NDA]</div></div>
+</div>
+<a href="#" onClick="{{ openCase }}" data-case="1" style="display:inline-block;margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--a4);padding-bottom:4px">Read case study →</a>
+</div>
+<div onClick="{{ openCase }}" data-case="1" data-proj="02" style="position:relative;aspect-ratio:4/5;background:var(--bg3);border:1px solid var(--l08);cursor:pointer;overflow:hidden">
+<image-slot id="work-02" shape="rect" placeholder="Mofaic — app visual"></image-slot>
+</div>
+</article>
 
-    <div class="job">
-      <div class="job-date">Jan 2019 — Jul 2020</div>
-      <div>
-        <div class="job-title">Web Developer</div>
-        <div class="job-org">Technyx Systems · Part-time</div>
-        <div class="job-desc">
-          <ul>
-            <li>Built custom backend systems — RESTful APIs, database architecture, stored procedures, admin dashboards, and reporting tools — using PHP Laravel, MySQL, and JavaScript.</li>
-            <li>Integrated third-party APIs including social media platforms and payment gateways; progressed to handling production client projects independently.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<article data-reveal="1" onClick="{{ openCase }}" data-case="2" data-proj="03" style="position:relative;margin:0 calc(-1 * clamp(20px,4vw,72px));min-height:min(88svh,860px);cursor:pointer;overflow:hidden;border-top:1px solid var(--l08);border-bottom:1px solid var(--l08)">
+<div style="position:absolute;inset:0"><image-slot id="work-03" shape="rect" placeholder="NextGeni — full-bleed visual"></image-slot></div>
+<div style="position:absolute;inset:0;background:linear-gradient(to top,var(--s92) 0%,var(--s45) 45%,var(--s1) 100%);pointer-events:none"></div>
+<div style="position:relative;min-height:min(88svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(32px,6vw,88px);pointer-events:none">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:20px">03 / RAPID DELIVERY</div>
+<h3 style="margin:0 0 20px;font-size:clamp(32px,6vw,92px);line-height:.94;letter-spacing:-.045em;font-weight:600;max-width:20ch">A Dubai app, built in <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">three weeks.</span></h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 48px;max-width:1100px;align-items:end">
+<p style="margin:0;font-size:16px;line-height:1.65;color:var(--soft);max-width:40ch">Brought in as an outsourced React Native specialist for NextGeni to deliver a full app end-to-end: an AI chatbot paired with location discovery — "I want pizza in DIFC" surfaces a map with Google reviews, booking and recommendations in-flow — with pixel-perfect UI across every screen size.</p>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9"><div style="color:var(--mut2);text-transform:uppercase;letter-spacing:.16em">Role</div><div>Outsourced React Native specialist</div></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9"><div style="color:var(--mut2);text-transform:uppercase;letter-spacing:.16em">Outcome</div><div style="color:var(--acc)">3-week delivery, end-to-end</div></div>
+<div style="pointer-events:auto"><a href="#" onClick="{{ openCase }}" data-case="2" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--a4);padding-bottom:4px">Read case study →</a></div>
+</div>
+</div>
+</article>
 
-    <div class="job">
-      <div class="job-date">Apr 2018 — Dec 2018</div>
-      <div>
-        <div class="job-title">Junior Web Developer</div>
-        <div class="job-org">Technyx Systems · Part-time</div>
-        <div class="job-desc">
-          <ul>
-            <li>Delivered client websites from concept through deployment — site architecture, wireframes, frontend development, and WordPress theme customization.</li>
-            <li>Established reusable component libraries that reduced development time on subsequent projects.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="job">
-      <div class="job-date">Jan 2018 — Mar 2018</div>
-      <div>
-        <div class="job-title">Intern</div>
-        <div class="job-org">Technyx Systems · Part-time</div>
-        <div class="job-desc">
-          <ul>
-            <li>Built a full CRUD application with core PHP and developed WordPress sites and themes — first professional exposure to production codebase standards and client delivery.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </div>
+<article data-reveal="1" style="padding:clamp(48px,7vh,96px) 0 clamp(72px,10vh,140px)">
+<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:baseline;margin-bottom:36px">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-bottom:20px">04 / EXPERIMENT — interactive engineering</div>
+<h3 style="margin:0;font-size:clamp(28px,3.6vw,52px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:24ch">A taste of the interaction quality</h3>
+</div>
+<p style="margin:0;max-width:34ch;font-size:15px;line-height:1.6;color:var(--mut)">Drag the slider — this is an illustrative demo of the kind of latency-aware interaction engineering below, not a shipped product.</p>
+</div>
+<div style="border:1px solid var(--l1);background:var(--bg2);padding:clamp(20px,3vw,44px)">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:32px">
+<div style="display:flex;align-items:baseline;gap:14px">
+<span style="font-size:clamp(40px,5vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1">{{ budget }}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;color:var(--dim)">MS BUDGET</span>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:100px;border:1px solid var(--l14);color:var(--fg)">{{ verdict }}</div>
+</div>
+<input type="range" min="40" max="1200" value="{{ budget }}" onChange="{{ setBudget }}" onInput="{{ setBudget }}" style="width:100%;accentColor:var(--acc);height:2px;margin-bottom:36px" />
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--l08)">
+<sc-for list="{{ stages }}" as="s" hint-placeholder-count="5">
+<div style="background:var(--bg2);padding:20px 18px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">{{ s.name }}</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:-.02em;color:var(--fg)">{{ s.ms }}</div>
+<div style="height:3px;background:var(--l1)"><div style="{{ s.barStyle }}"></div></div>
+<div style="font-size:12.5px;line-height:1.5;color:var(--mut2)">{{ s.note }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin:28px 0 0;max-width:60ch;font-size:14.5px;line-height:1.65;color:var(--mut2)">Separately, I've prototyped a particle-system proof-of-concept in React Three Fiber where 3D models dissolve into particle meshes on scroll and reform into new objects — built to test feasibility for interactive client experiences. #[MISSING: live embedded particle-system demo / video]</p>
+</article>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Skills</span>
-      <h2 class="section-title">What I bring to a team</h2>
-    </div>
-    <div class="skills-cols">
-      <div>
-        <h3>Top Skills</h3>
-        <div class="pill-group">
-          <span class="pill accent">React Native</span>
-          <span class="pill accent">Next.js</span>
-          <span class="pill accent">TypeScript</span>
-          <span class="pill accent">React.js</span>
-          <span class="pill accent">Three.js</span>
-        </div>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <div class="pill-group">
-          <span class="pill">Mobile Application Development</span>
-          <span class="pill">Web Development</span>
-          <span class="pill">Custom Software Development</span>
-        </div>
-      </div>
-    </div>
-    <div class="stack-line" style="border-top:1px dashed var(--line);margin-top:30px;">
-      <b>Also —</b> WebGL · PixiJS · Node.js · Laravel · MySQL · Docker · AWS · Azure · Redux · REST APIs · WordPress
-    </div>
-  </div>
+<section style="border-top:1px solid var(--l08);background:var(--bg2)">
+<div style="max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(48px,7vh,88px)">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">05 — How I build</div>
+<h2 style="margin:0;font-size:clamp(32px,5vw,72px);line-height:.96;letter-spacing:-.04em;font-weight:600;max-width:18ch">I think in <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--mut)">systems,</span> not screens.</h2>
+</div>
+<p style="margin:0;max-width:38ch;font-size:15.5px;line-height:1.65;color:var(--mut)">Product, engineering and the delivery around them are one pipeline, not separate tracks. Select a node.</p>
+</div>
+<p data-reveal="1" style="margin:0 0 clamp(28px,4vh,44px);max-width:38ch;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:2">Live system — hover to trace a path, click to isolate a branch.</p>
+<div data-reveal="1" style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:0;border:1px solid var(--l1);background:var(--bg)" ref="{{ sysGridRef }}">
+<div style="position:relative;min-height:clamp(420px,58vh,620px);border-right:1px solid var(--l1)" ref="{{ sysWrapRef }}">
+<canvas ref="{{ sysCanvasRef }}" style="display:block;width:100%;height:100%;cursor:crosshair"></canvas>
+<div style="position:absolute;left:0;bottom:0;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--faint);pointer-events:none">FIG.01 — DELIVERY PIPELINE, 11 NODES</div>
+</div>
+<div style="padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:260px">
+<div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+<span style="width:6px;height:6px;border-radius:100px;background:var(--acc)"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--acc)">{{ nodeLabel }}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--faint);margin-left:auto">{{ nodeIndex }}</span>
+</div>
+<p style="margin:0 0 24px;font-size:clamp(17px,1.5vw,22px);line-height:1.5;letter-spacing:-.01em;color:var(--fg);text-wrap:pretty">{{ nodeBody }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ nodeTags }}" as="t" hint-placeholder-count="3">
+<span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--mut);border:1px solid var(--l14);padding:5px 10px;border-radius:100px">{{ t }}</span>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">
+<div style="display:flex;justify-content:space-between;border-top:1px solid var(--l08);padding-top:10px"><span>Upstream</span><span style="color:var(--mut)">{{ nodeUp }}</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid var(--l08);padding-top:10px"><span>Downstream</span><span style="color:var(--mut)">{{ nodeDown }}</span></div>
+</div>
+</div>
+</div>
 </section>
 
-<section id="education">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Education</span>
-      <h2 class="section-title">Academic background</h2>
-    </div>
-    <div class="edu-card">
-      <div class="edu-title">Sir Syed University of Engineering &amp; Technology (SSUET)</div>
-      <div class="edu-sub">Bachelor of Engineering, Computer Engineering</div>
-      <div class="edu-date">2016 — 2020</div>
-      <div class="edu-desc">
-        Built a foundation in software development, system design, and programming — including OOP (inheritance, polymorphism, encapsulation) and core data structures (arrays, linked lists, trees). Strengthened problem-solving through team projects and coding competitions.
-      </div>
-    </div>
-  </div>
+<section id="engineering" style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:baseline;margin-bottom:clamp(40px,6vh,72px)">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">06 — Engineering</div>
+<h2 style="margin:0;font-size:clamp(32px,5vw,72px);line-height:.96;letter-spacing:-.04em;font-weight:600;max-width:20ch">Capability, not a logo wall.</h2>
+</div>
+</div>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--l08);border-top:1px solid var(--l08);border-bottom:1px solid var(--l08)">
+<div data-group="0" onClick="{{ pickGroup }}" style="cursor:pointer;background:var(--bg3);padding:22px 20px;display:flex;justify-content:space-between;align-items:center;transition:background 240ms ease">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--fg)">PRODUCT</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc)">04</span>
+</div>
+<div data-group="1" onClick="{{ pickGroup }}" style="cursor:pointer;background:var(--bg);padding:22px 20px;display:flex;justify-content:space-between;align-items:center;transition:background 240ms ease">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--mut)">3D / ENGINEERING</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)">04</span>
+</div>
+<div data-group="2" onClick="{{ pickGroup }}" style="cursor:pointer;background:var(--bg);padding:22px 20px;display:flex;justify-content:space-between;align-items:center;transition:background 240ms ease">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--mut)">BACKEND &amp; INFRA</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)">04</span>
+</div>
+<div data-group="3" onClick="{{ pickGroup }}" style="cursor:pointer;background:var(--bg);padding:22px 20px;display:flex;justify-content:space-between;align-items:center;transition:background 240ms ease">
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--mut)">ALSO WORK WITH</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)">04</span>
+</div>
+</div>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,72px);padding-top:clamp(36px,5vh,64px)">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--acc);margin-bottom:18px">{{ groupName }}</div>
+<p style="margin:0;font-size:clamp(20px,2.2vw,32px);line-height:1.35;letter-spacing:-.02em;color:var(--fg);max-width:26ch;text-wrap:pretty">{{ groupNote }}</p>
+</div>
+<div>
+<sc-for list="{{ groupItems }}" as="item" hint-placeholder-count="4">
+<div style="display:flex;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--l08)">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);min-width:24px">0{{ $index }}</span>
+<span style="font-size:clamp(17px,1.6vw,22px);letter-spacing:-.01em;color:var(--fg)">{{ item }}</span>
+</div>
+</sc-for>
+</div>
+</div>
 </section>
 
-<section id="contact" style="border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <div class="contact-card">
-      <h2 class="section-title">Let's work together</h2>
-      <p>Open to Senior Frontend, React Native, or Full-Stack roles at product companies in Berlin or Hamburg — reach out directly or connect on LinkedIn.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:hi@amanbashir.space">hi@amanbashir.space</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/bashiraman/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </div>
-  </div>
+<section style="border-top:1px solid var(--l08);background:var(--bg2)">
+<div style="max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="max-width:1000px;margin-bottom:clamp(48px,7vh,88px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">07 — AI-assisted engineering</div>
+<h2 style="margin:0 0 24px;font-size:clamp(32px,5vw,72px);line-height:.96;letter-spacing:-.04em;font-weight:600;max-width:22ch">AI is a multiplier, <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--mut)">not an author.</span></h2>
+<p style="margin:0;max-width:52ch;font-size:16px;line-height:1.65;color:var(--mut)">Certified in Claude 101 (Anthropic) and exploring Claude Code in agentic engineering workflows. I treat agents the way I treat compilers and CI: tools that remove work that shouldn't be manual — everything they touch still passes the same review, tests and architectural constraints as everything else. #[MISSING: specific AI-assisted project outcomes]</p>
+</div>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--l08);border:1px solid var(--l08)">
+<div style="background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg4)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--dim)">STEP 01</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--fg)">HUMAN</div>
+<div style="font-size:13.5px;line-height:1.6;color:var(--mut2)">Intent, constraints, taste. The decisions that can't be delegated.</div>
+</div>
+<div style="background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg4)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--dim)">STEP 02</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--acc)">AI</div>
+<div style="font-size:13.5px;line-height:1.6;color:var(--mut2)">Scaffolding, migrations, codebase analysis, first-draft docs and tests.</div>
+</div>
+<div style="background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg4)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--dim)">STEP 03</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--fg)">SYSTEM</div>
+<div style="font-size:13.5px;line-height:1.6;color:var(--mut2)">Output lands inside the existing architecture — types, lint, boundaries.</div>
+</div>
+<div style="background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg4)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--dim)">STEP 04</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--fg)">VALIDATION</div>
+<div style="font-size:13.5px;line-height:1.6;color:var(--mut2)">Review, tests, performance budgets. Nothing merges on trust alone.</div>
+</div>
+<div style="background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px;transition:background 300ms ease" style-hover="background:var(--bg4)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--dim)">STEP 05</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--fg)">DELIVERY</div>
+<div style="font-size:13.5px;line-height:1.6;color:var(--mut2)">Shorter cycles, same standards. The multiplier shows up in throughput.</div>
+</div>
+</div>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,3vw,48px);padding-top:clamp(36px,5vh,64px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2.1;color:var(--mut2)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">CERTIFICATIONS</div>Claude 101 (Anthropic)<br />Claude Code in Action<br />#[MISSING: credential dates / IDs]</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2.1;color:var(--mut2)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">CORE STACK</div>React Native · Next.js<br />TypeScript · Three.js<br />Node.js · Laravel</div>
+<p style="margin:0;font-size:15.5px;line-height:1.65;color:var(--mut);max-width:34ch">Open to senior frontend, React Native or full-stack roles in Berlin and Hamburg — and select client work, especially anything involving 3D interfaces or AI features.</p>
+</div>
+</div>
 </section>
 
-<footer>
-  <div class="wrap">
-    &copy; 2026 Aman Bashir. Built with care.
-  </div>
-</footer>
+<section style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,80px)">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">08 — Leadership</div>
+<h2 style="margin:0 0 32px;font-size:clamp(30px,4.4vw,64px);line-height:1;letter-spacing:-.04em;font-weight:600;max-width:16ch">The job is making other engineers faster.</h2>
+<p style="margin:0 0 20px;max-width:44ch;font-size:16.5px;line-height:1.7;color:var(--mut);text-wrap:pretty">Across eight years I've owned the full lifecycle — architecture decisions, code reviews, security assessments, cross-device testing — not just the parts handed to me.</p>
+<p style="margin:0;max-width:44ch;font-size:16.5px;line-height:1.7;color:var(--mut);text-wrap:pretty">I currently lead a team of five engineers and have shipped 10+ production apps across healthcare, fintech and content. I move fast when it counts — a full Dubai app in three weeks, pixel-perfect, performance-first — without dropping quality.</p>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--l1)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);min-width:52px">MENTOR</span><span style="font-size:15.5px;line-height:1.6;color:var(--fg);max-width:38ch">Leading a team of five — code reviews, standards and the kind of guidance a direct report once described as creating "a positive atmosphere" for the team.</span></div>
+<div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--l1)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);min-width:52px">DECIDE</span><span style="font-size:15.5px;line-height:1.6;color:var(--fg);max-width:38ch">Architecture decisions, cross-device compatibility testing and security assessments owned end to end, not delegated.</span></div>
+<div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--l1)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);min-width:52px">STANDARD</span><span style="font-size:15.5px;line-height:1.6;color:var(--fg);max-width:38ch">Documented mobile conventions on Mofaic that the team reused on later projects.</span></div>
+<div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--l1);border-bottom:1px solid var(--l1)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);min-width:52px">SHARE</span><span style="font-size:15.5px;line-height:1.6;color:var(--fg);max-width:38ch">#[MISSING: internal write-ups / public writing — none found in source records]</span></div>
+<blockquote style="margin:clamp(28px,4vh,48px) 0 0;padding:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(20px,2.4vw,30px);line-height:1.35;color:var(--fg);max-width:34ch">"A friendly senior with exceptional leadership and development skills. He creates a positive atmosphere, inspires others, and fosters personal and professional growth."<footer style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:12.5px;letter-spacing:.08em;color:var(--dim)">— Hunain Noman, direct report</footer></blockquote>
+</div>
+</div>
+</section>
 
-<script defer src="/_vercel/insights/script.js"></script>
+<section id="about" style="border-top:1px solid var(--l08);background:var(--bg2)">
+<div style="max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,80px);align-items:start">
+<div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">09 — About</div>
+<h2 style="margin:0 0 28px;font-size:clamp(30px,4.4vw,64px);line-height:1;letter-spacing:-.04em;font-weight:600;max-width:16ch">Same person, wider scope.</h2>
+<p style="margin:0 0 20px;max-width:42ch;font-size:16.5px;line-height:1.7;color:var(--mut)">I've spent eight years at one company growing into progressively bigger problems — depth over résumé-hopping. Started in PHP and WordPress, moved into full-stack Laravel and MySQL, then shifted to mobile, where I owned a government-grade attestation platform end to end. From there I grew into leading a team and building the 3D and cross-platform work I'm known for now.</p>
+<p style="margin:0;max-width:42ch;font-size:16.5px;line-height:1.7;color:var(--mut)">Studied at Sir Syed University of Engineering &amp; Technology (SSUET) — #[MISSING: degree, field, graduation year]. Outside work: #[MISSING: personal interests]. Now based in Berlin, EU Blue Card eligible.</p>
+<div style="margin-top:36px;width:min(220px,100%);aspect-ratio:1;border:1px solid var(--l1)"><image-slot id="about-portrait" shape="rect" placeholder="Portrait"></image-slot></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:0">
+<div style="display:flex;gap:clamp(16px,2vw,32px);align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);min-width:58px">2018</span><div><div style="font-size:clamp(22px,2.8vw,38px);letter-spacing:-.03em;font-weight:500;line-height:1.2">Junior / Web Developer</div><div style="font-size:14.5px;color:var(--mut2);line-height:1.6;max-width:34ch;margin-top:6px">Intern, then junior web developer — core PHP, WordPress theming, first production codebases.</div></div></div>
+<div style="margin:18px 0 18px 20px;width:1px;height:34px;background:linear-gradient(to bottom,var(--l3),var(--l08))"></div>
+<div style="display:flex;gap:clamp(16px,2vw,32px);align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);min-width:58px">2019–21</span><div><div style="font-size:clamp(22px,2.8vw,38px);letter-spacing:-.03em;font-weight:500;line-height:1.2">Web &amp; Mobile Developer</div><div style="font-size:14.5px;color:var(--mut2);line-height:1.6;max-width:34ch;margin-top:6px">Laravel/MySQL backend systems, then React Native — shipped Mofaic, a government attestation platform.</div></div></div>
+<div style="margin:18px 0 18px 20px;width:1px;height:34px;background:linear-gradient(to bottom,var(--l3),var(--l08))"></div>
+<div style="display:flex;gap:clamp(16px,2vw,32px);align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);min-width:58px">2021–</span><div><div style="font-size:clamp(22px,2.8vw,38px);letter-spacing:-.03em;font-weight:500;line-height:1.2">Software Engineer / Tech Lead</div><div style="font-size:14.5px;color:var(--mut2);line-height:1.6;max-width:34ch;margin-top:6px">Leading a team of five; DCT 3D map, Foode, Opsis, NextGeni. React Native, Next.js, Three.js.</div></div></div>
+<div style="margin:18px 0 18px 20px;width:1px;height:34px;background:linear-gradient(to bottom,var(--a6),var(--a15))"></div>
+<div style="display:flex;gap:clamp(16px,2vw,32px);align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);min-width:58px">NOW</span><div><div style="font-size:clamp(22px,2.8vw,38px);letter-spacing:-.03em;font-weight:500;line-height:1.2;color:var(--acc)">Berlin · AI-assisted engineering</div><div style="font-size:14.5px;color:var(--mut2);line-height:1.6;max-width:34ch;margin-top:6px">Relocating to Berlin, EU Blue Card eligible; exploring Claude Code alongside senior frontend / React Native work.</div></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(72px,10vh,140px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="margin-bottom:clamp(40px,6vh,72px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px">10 — For founders &amp; teams</div>
+<h2 style="margin:0;font-size:clamp(32px,5vw,72px);line-height:.96;letter-spacing:-.04em;font-weight:600;max-width:22ch">Four ways this is <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--mut)">usually useful.</span></h2>
+</div>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--l08);border-top:1px solid var(--l08)">
+<div style="background:var(--bg);padding:clamp(28px,3vw,44px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc)">BUILD</div>
+<div><div style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;font-weight:500;margin-bottom:12px">Idea → production</div><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--mut2)">A real product, not a prototype: React Native / Next.js architecture, interface, and a deploy pipeline you can hand to a team.</p></div>
+</div>
+<div style="background:var(--bg);padding:clamp(28px,3vw,44px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc)">IMPROVE</div>
+<div><div style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;font-weight:500;margin-bottom:12px">Modernise what exists</div><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--mut2)">Audit, then targeted work on the interface, the codebase and the parts that make releases scary.</p></div>
+</div>
+<div style="background:var(--bg);padding:clamp(28px,3vw,44px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc)">SCALE</div>
+<div><div style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;font-weight:500;margin-bottom:12px">Hold under load</div><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--mut2)">Architecture and engineering process for teams growing faster than their systems — the Mofaic and DCT playbook.</p></div>
+</div>
+<div style="background:var(--bg);padding:clamp(28px,3vw,44px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background 300ms ease" style-hover="background:var(--bg3)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc)">3D / AI</div>
+<div><div style="font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;font-weight:500;margin-bottom:12px">The layer most teams can't cover</div><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--mut2)">Three.js / WebGL interfaces and Claude Code-assisted workflows — measured against hours actually saved.</p></div>
+</div>
+</div>
+<div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:clamp(36px,5vh,60px)">
+<p style="margin:0;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;line-height:1.35;max-width:26ch">Let's build something useful.</p>
+<a href="#contact" style="display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--bg);font-size:14px;font-weight:600;padding:15px 24px;border-radius:100px;transition:transform 220ms cubic-bezier(.2,.9,.2,1),box-shadow 220ms ease" style-hover="transform:translateY(-2px);box-shadow:0 12px 40px var(--a25)">Start a conversation <span style="font-family:'JetBrains Mono',monospace">→</span></a>
+</div>
+</section>
+
+<section id="writing" style="border-top:1px solid var(--l08);max-width:1512px;margin:0 auto;padding:clamp(64px,8vh,110px) clamp(20px,4vw,72px)">
+<div data-reveal="1" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:baseline;margin-bottom:36px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)">Writing</div>
+</div>
+<div data-reveal="1">
+<div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:baseline;justify-content:space-between;padding:24px 0;border-top:1px solid var(--l08);border-bottom:1px solid var(--l08);color:var(--mut)"><span style="font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em;max-width:44ch">#[MISSING: no published articles or posts found — LinkedIn activity is reposts only, no original writing]</span></div>
+</div>
+</section>
+
+<section id="contact" style="border-top:1px solid var(--l08);position:relative;overflow:hidden">
+<div style="max-width:1512px;margin:0 auto;padding:clamp(88px,16vh,200px) clamp(20px,4vw,72px) clamp(48px,6vh,80px)">
+<div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(32px,5vh,56px)">11 — Contact</div>
+<h2 data-reveal="1" style="margin:0 0 clamp(36px,6vh,64px);font-size:clamp(38px,8.5vw,130px);line-height:.92;letter-spacing:-.045em;font-weight:600;max-width:15ch;text-wrap:balance">Have a product <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">worth building?</span><span style="color:var(--acc);animation:caret 1.1s steps(1,end) infinite">_</span></h2>
+<div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(28px,4vw,64px);align-items:end;border-top:1px solid var(--l08);padding-top:clamp(32px,4vh,52px)">
+<a href="mailto:amanbashir601@gmail.com" style="display:inline-flex;align-items:center;gap:12px;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;color:var(--fg);transition:color 200ms ease" style-hover="color:var(--acc)">Let's talk <span style="font-family:'JetBrains Mono',monospace;font-size:.8em">→</span></a>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2;color:var(--mut2)"><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px">Direct</div>amanbashir601@gmail.com<br />#[MISSING: phone / Calendly link]</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2;color:var(--mut2)"><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px">Elsewhere</div><a href="#" style="color:var(--mut2)">#[MISSING: GitHub]</a> · <a href="https://www.linkedin.com/in/bashiraman/" target="_blank" rel="noopener" style="color:var(--mut2)">LinkedIn</a><br /><a href="#" style="color:var(--mut2)">#[MISSING: Resume (PDF)]</a></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:2;color:var(--mut2)"><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px">Status</div><span style="color:var(--acc)">●</span> Open to selected projects<br />#[MISSING: typical reply time]</div>
+</div>
+</div>
+<div style="max-width:1512px;margin:0 auto;padding:28px clamp(20px,4vw,72px) 36px;border-top:1px solid var(--l08);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)">
+<span>Aman Bashir — Senior Product Engineer &amp; Technical Lead</span>
+<span>Designed and built in the open · 2026</span>
+</div>
+</section>
+
+<div style="{{ overlayStyle }}">
+<div style="position:sticky;top:0;z-index:5;background:var(--s8);backdrop-filter:blur(18px);border-bottom:1px solid var(--l08)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,56px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--dim)">CASE STUDY {{ caseNum }} — {{ caseTag }}</div>
+<div onClick="{{ closeCase }}" style="cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);border:1px solid var(--l18);padding:8px 15px;border-radius:100px;transition:border-color 200ms ease,color 200ms ease" style-hover="border-color:var(--acc);color:var(--acc)">Close ✕</div>
+</div>
+</div>
+<div style="max-width:1200px;margin:0 auto;padding:clamp(40px,7vh,88px) clamp(20px,4vw,56px) clamp(64px,10vh,140px)">
+<h1 style="margin:0 0 24px;font-size:clamp(34px,6vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:600;max-width:18ch">{{ caseTitle }}</h1>
+<p style="margin:0 0 clamp(36px,6vh,64px);max-width:52ch;font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:var(--mut)">{{ caseSub }}</p>
+<div style="aspect-ratio:16/9;border:1px solid var(--l1);margin-bottom:clamp(40px,6vh,80px)"><image-slot id="case-hero" shape="rect" placeholder="Case study hero — product screen"></image-slot></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 32px;padding:28px 0;border-top:1px solid var(--l1);border-bottom:1px solid var(--l1);margin-bottom:clamp(48px,7vh,88px);font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9">
+<div><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px">Role</div>Engineer, Technyx Systems</div>
+<div><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px">Team</div>#[MISSING: team size]</div>
+<div><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px">Duration</div>#[MISSING: project duration]</div>
+<div><div style="color:var(--dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px">Outcome</div><span style="color:var(--acc)">#[MISSING: quantified outcome]</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,72px);margin-bottom:clamp(48px,7vh,88px)">
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">CONTEXT</div><p style="margin:0;font-size:16.5px;line-height:1.7;color:var(--soft);max-width:42ch">Delivered through an agency/vendor chain (Technyx Systems → Create Media Group → DCT for the Abu Dhabi map; direct for Mofaic; via NextGeni for the Dubai app). #[MISSING: further context per project]</p></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">PROBLEM</div><p style="margin:0;font-size:16.5px;line-height:1.7;color:var(--soft);max-width:42ch">Most React engineers stop at the DOM, or ship mobile without owning security and compatibility end to end. These projects needed both. #[MISSING: specific measurable failure]</p></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">CONSTRAINTS</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:2.2;color:var(--soft)">→ Government-grade security bar<br />→ Cross-device compatibility<br />→ Vendor/agency delivery chain<br />→ NextGeni: 3-week deadline</div></div>
+</div>
+<div style="margin-bottom:clamp(48px,7vh,88px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:20px">APPROACH</div>
+<p style="margin:0 0 32px;font-size:clamp(20px,2.4vw,32px);line-height:1.4;letter-spacing:-.02em;max-width:32ch;text-wrap:pretty">Own the full lifecycle — architecture, review, security, cross-device — not just the feature.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="aspect-ratio:4/3;border:1px solid var(--l1)"><image-slot id="case-a" shape="rect" placeholder="Before"></image-slot></div>
+<div style="aspect-ratio:4/3;border:1px solid var(--l1)"><image-slot id="case-b" shape="rect" placeholder="After"></image-slot></div>
+<div style="aspect-ratio:4/3;border:1px solid var(--l1)"><image-slot id="case-c" shape="rect" placeholder="Detail / interaction"></image-slot></div>
+</div>
+</div>
+<div style="margin-bottom:clamp(48px,7vh,88px)">
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:20px">ARCHITECTURE</div>
+<div style="border:1px solid var(--l1);background:var(--bg2);padding:clamp(20px,3vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background-color:var(--l08)">
+<div style="background:var(--bg2);padding:22px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--soft)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">RENDER</div>Three.js<br />React Three Fiber</div>
+<div style="background:var(--bg2);padding:22px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--soft)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">CLIENT</div>React Native (Expo)<br />Redux</div>
+<div style="background:var(--bg2);padding:22px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--soft)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">WEB</div>Next.js<br />TypeScript</div>
+<div style="background:var(--bg2);padding:22px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--soft)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">SERVICES</div>Node.js<br />REST APIs</div>
+<div style="background:var(--bg2);padding:22px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.9;color:var(--soft)"><div style="color:var(--dim);letter-spacing:.16em;margin-bottom:8px">INFRA</div>Docker · AWS · Azure</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,72px)">
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">ENGINEERING</div><p style="margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:40ch">Custom camera controls (panning, dolly, animated model loading) for the DCT map; strict security and cross-device compatibility for Mofaic; a 3-week, pixel-perfect build for NextGeni. #[MISSING: deeper technical write-up per project]</p></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">OUTCOME</div><p style="margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:40ch">#[MISSING: quantified outcomes — no metrics recorded for these projects yet]</p></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);margin-bottom:16px">LESSONS</div><p style="margin:0;font-size:16px;line-height:1.7;color:var(--soft);max-width:40ch">#[MISSING: lessons learned / retrospective]</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:clamp(56px,8vh,110px);padding-top:32px;border-top:1px solid var(--l1)">
+<div onClick="{{ closeCase }}" style="cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)">← Back to selected work</div>
+<a href="mailto:amanbashir601@gmail.com" style="display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;padding:13px 20px;border-radius:100px">Discuss a project like this →</a>
+</div>
+</div>
+</div>
+
+<div style="{{ menuStyle }}">
+<div style="max-width:1512px;margin:0 auto;padding:88px clamp(20px,4vw,72px) 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<nav style="display:flex;flex-direction:column">
+<a href="#work" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l1);color:var(--fg);font-size:clamp(30px,9vw,44px);letter-spacing:-.035em;font-weight:600;line-height:1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.14em">01</span>Work</a>
+<a href="#engineering" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l1);color:var(--fg);font-size:clamp(30px,9vw,44px);letter-spacing:-.035em;font-weight:600;line-height:1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.14em">02</span>Engineering</a>
+<a href="#about" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l1);color:var(--fg);font-size:clamp(30px,9vw,44px);letter-spacing:-.035em;font-weight:600;line-height:1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.14em">03</span>About</a>
+<a href="#writing" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l1);color:var(--fg);font-size:clamp(30px,9vw,44px);letter-spacing:-.035em;font-weight:600;line-height:1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.14em">04</span>Writing</a>
+<a href="#contact" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l1);color:var(--fg);font-size:clamp(30px,9vw,44px);letter-spacing:-.035em;font-weight:600;line-height:1"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.14em">05</span>Contact</a>
+</nav>
+<div style="display:flex;flex-direction:column;gap:24px">
+<a href="#contact" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--acc);color:var(--bg);font-size:15px;font-weight:600;padding:18px 24px;border-radius:100px;min-height:52px">Let's work together <span style="font-family:'JetBrains Mono',monospace">→</span></a>
+<div style="display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+<a href="#" style="color:var(--mut2)">#[MISSING: Resume]</a>
+<a href="https://www.linkedin.com/in/bashiraman/" target="_blank" rel="noopener" style="color:var(--mut2)">LinkedIn</a>
+<a href="#" style="color:var(--mut2)">#[MISSING: GitHub]</a>
+</div>
+</div>
+</div>
+</div>
+
+<div ref="{{ coreRef }}" aria-hidden="true" style="position:fixed;top:0;right:0;width:min(40vw,560px);height:100vh;z-index:3;pointer-events:none;opacity:0;transition:opacity 1200ms cubic-bezier(.2,.8,.2,1)"></div>
+
+<div ref="{{ chipRef }}" style="position:fixed;top:0;left:0;z-index:120;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0) scale(.7);transition:opacity 200ms ease,transform 260ms cubic-bezier(.2,.9,.2,1);will-change:transform">
+<div style="display:flex;align-items:center;gap:8px;background:var(--acc);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:100px;white-space:nowrap">Enter case <span>→</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;signature&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;mascot&quot;,&quot;core&quot;],&quot;default&quot;:&quot;mascot&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;signatureObject&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;cursorParallax&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;scrollReveals&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;latencyDefault&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:320,&quot;min&quot;:40,&quot;max&quot;:1200,&quot;step&quot;:10,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Work · demo&quot;}}">
+class Component extends DCLogic {
+state = { budget: (this.props && this.props.latencyDefault) || 320, caseOpen: -1, origin: '50% 50%', sysNode: 'product', ecoGroup: 0 };
+
+navRef = React.createRef();
+progressRef = React.createRef();
+navLinksRef = React.createRef();
+heroRef = React.createRef();
+menuBtnRef = React.createRef();
+menuLabelRef = React.createRef();
+bar1Ref = React.createRef();
+bar2Ref = React.createRef();
+sysCanvasRef = React.createRef();
+sysWrapRef = React.createRef();
+sysGridRef = React.createRef();
+chipRef = React.createRef();
+coreRef = React.createRef();
+themeBtnRef = React.createRef();
+themeLabelRef = React.createRef();
+themeDotRef = React.createRef();
+
+palette() {
+return this.theme === 'light'
+? { fg: '19,20,18', acc: '204,74,8', bg: '245,242,235', accHex: '#CC4A08' }
+: { fg: '242,238,231', acc: '255,106,31', bg: '8,9,10', accHex: '#FF6A1F' };
+}
+
+applyTheme(next) {
+this.theme = next;
+document.documentElement.setAttribute('data-theme', next);
+const l = this.themeLabelRef.current;
+if (l) l.textContent = next === 'light' ? 'Light' : 'Dark';
+const d = this.themeDotRef.current;
+if (d) d.style.transform = next === 'light' ? 'translateX(11px)' : 'none';
+try { localStorage.setItem('portfolio-theme', next); } catch (err) {}
+}
+
+toggleTheme = () => this.applyTheme(this.theme === 'light' ? 'dark' : 'light');
+
+sysNodes = [
+{ id: 'product', label: 'PRODUCT', hx: .5, hy: .07, r: 0, tags: ['Scope', 'Bets', 'Trade-offs'], body: 'Everything starts here: who it is for, what it must do, what we deliberately leave out. Scope is a design tool.' },
+{ id: 'ux', label: 'UX', hx: .17, hy: .28, r: 1, tags: ['Flows', 'States', 'Design systems'], body: 'Flows before screens, states before styling, and a component vocabulary the whole team can reason about.' },
+{ id: 'eng', label: 'ENGINEERING', hx: .5, hy: .3, r: 1, tags: ['Architecture', 'Types', 'Budgets'], body: 'Explicit architecture: typed boundaries, predictable state, performance budgets written down before the first commit.' },
+{ id: 'ai', label: 'AI', hx: .85, hy: .28, r: 1, tags: ['Claude Code', 'Review', 'Analysis'], body: 'Claude Code and similar tools applied where they compound — scaffolding, migrations, review passes, docs. Never unsupervised on the critical path.' },
+{ id: 'web', label: 'WEB', hx: .25, hy: .52, r: 2, tags: ['Next.js', 'React', 'Perf'], body: 'Interfaces that stay fast on real devices and real networks, not on a demo machine.' },
+{ id: 'mobile', label: 'MOBILE', hx: .45, hy: .55, r: 2, tags: ['React Native', 'Expo', 'iOS/Android'], body: 'Native-feeling clients — from a Dubai app shipped in three weeks to a government-grade attestation platform.' },
+{ id: 'api', label: 'API', hx: .65, hy: .52, r: 2, tags: ['Laravel', 'REST APIs', 'MySQL'], body: 'The contract is the product. Model the domain properly and features get cheap.' },
+{ id: 'auto', label: '3D / WebGL', hx: .87, hy: .53, r: 2, tags: ['Three.js', 'React Three Fiber', 'Camera rigs'], body: 'Interactive 3D — the DCT world map, a particle-system experiment — built by someone equally at home in a scene graph and a production codebase.' },
+{ id: 'delivery', label: 'DELIVERY', hx: .5, hy: .76, r: 3, tags: ['Release', 'Docker', 'Cadence'], body: 'Shipping as a routine event. Small, reversible, observable releases instead of launch days.' },
+{ id: 'qa', label: 'QA', hx: .3, hy: .93, r: 4, tags: ['Cross-device', 'Security review', 'Regression'], body: 'Tests and reviews where they earn their keep — cross-device compatibility and security assessments on every mobile release.' },
+{ id: 'cicd', label: 'CI/CD', hx: .7, hy: .93, r: 4, tags: ['AWS', 'Azure', 'Monitoring'], body: 'Standards encoded in the pipeline rather than in tribal memory — lint, gates, alerts, dashboards.' }
+];
+
+sysEdges = [
+['product', 'ux'], ['product', 'eng'], ['product', 'ai'],
+['ux', 'web'], ['ux', 'mobile'], ['eng', 'web'], ['eng', 'mobile'], ['eng', 'api'],
+['ai', 'api'], ['ai', 'auto'],
+['web', 'delivery'], ['mobile', 'delivery'], ['api', 'delivery'], ['auto', 'delivery'],
+['delivery', 'qa'], ['delivery', 'cicd']
+];
+
+componentDidMount() {
+let saved = null;
+try { saved = localStorage.getItem('portfolio-theme'); } catch (err) {}
+this.applyTheme(saved || this.props.theme || 'dark');
+this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || this.props.scrollReveals === false;
+this.onKey = (e) => {
+if (e.key !== 'Escape') return;
+if (this.state.caseOpen >= 0) this.closeCase();
+else if (this.state.menuOpen) this.closeMenu();
+};
+window.addEventListener('keydown', this.onKey);
+this.onScroll = () => {
+const y = window.scrollY;
+const nav = this.navRef.current;
+if (nav) {
+const on = y > 40;
+nav.style.background = on ? 'var(--s72)' : 'transparent';
+nav.style.backdropFilter = on ? 'blur(18px) saturate(140%)' : 'none';
+nav.style.borderBottomColor = on ? 'var(--l08)' : 'transparent';
+}
+const p = this.progressRef.current;
+if (p) {
+const h = document.documentElement.scrollHeight - window.innerHeight;
+p.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+}
+};
+this.onResize = () => {
+const wide = window.innerWidth >= 900;
+const n = this.navLinksRef.current;
+if (n) n.style.display = wide ? 'flex' : 'none';
+const b = this.menuBtnRef.current;
+if (b) b.style.display = wide ? 'none' : 'inline-flex';
+const cta = document.querySelector('[data-cta]');
+if (cta) {
+cta.style.display = window.innerWidth < 1180 ? 'none' : 'inline-block';
+}
+const sg = this.sysGridRef.current;
+if (sg) sg.style.gridTemplateColumns = window.innerWidth >= 860 ? 'minmax(0,1.55fr) minmax(260px,1fr)' : '1fr';
+const sw = this.sysWrapRef.current;
+if (sw) sw.style.borderRight = window.innerWidth >= 860 ? '1px solid var(--l1)' : 'none';
+if (this.sysResize) this.sysResize();
+if (wide && this.state.menuOpen) this.closeMenu();
+};
+this.onMove = (e) => {
+this.ptr = { x: e.clientX / window.innerWidth - .5, y: e.clientY / window.innerHeight - .5 };
+if (this.reduced || this.props.cursorParallax === false || !this.heroRef.current) return;
+const cx = e.clientX / window.innerWidth - .5;
+const cy = e.clientY / window.innerHeight - .5;
+this.heroRef.current.querySelectorAll('[data-depth]').forEach(el => {
+const d = parseFloat(el.dataset.depth);
+el.style.transform = 'translate3d(' + (-cx * d) + 'px,' + (-cy * d * .5) + 'px,0)';
+el.style.transition = 'transform 700ms cubic-bezier(.2,.8,.2,1)';
+});
+};
+window.addEventListener('scroll', this.onScroll, { passive: true });
+window.addEventListener('resize', this.onResize);
+window.addEventListener('mousemove', this.onMove);
+this.onScroll(); this.onResize();
+
+this.initSystem();
+this.initPointerCraft();
+this.initCore();
+
+this.spy = new IntersectionObserver((entries) => {
+entries.forEach(en => {
+if (!en.isIntersecting) return;
+const id = en.target.id;
+document.querySelectorAll('[data-spy]').forEach(a => {
+const on = a.dataset.spy === id;
+a.style.color = on ? 'var(--acc)' : 'var(--mut)';
+a.style.background = on ? 'var(--a07)' : 'transparent';
+});
+const l = this.menuLabelRef.current;
+if (l) l.textContent = id === 'top' ? 'Index' : id.charAt(0).toUpperCase() + id.slice(1);
+});
+}, { rootMargin: '-45% 0px -50% 0px' });
+['top', 'work', 'engineering', 'about', 'writing', 'contact'].forEach(id => {
+const el = document.getElementById(id);
+if (el) this.spy.observe(el);
+});
+
+this.io = new IntersectionObserver((entries) => {
+entries.forEach(en => {
+if (en.isIntersecting) { en.target.style.opacity = '1'; en.target.style.transform = 'none'; this.io.unobserve(en.target); }
+});
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+this.armReveals();
+}
+
+lineage(id) {
+const set = new Set([id]);
+const walk = (cur, dir) => {
+this.sysEdges.forEach(([a, b]) => {
+const from = dir > 0 ? a : b, to = dir > 0 ? b : a;
+if (from === cur && !set.has(to)) { set.add(to); walk(to, dir); }
+});
+};
+walk(id, 1); walk(id, -1);
+return set;
+}
+
+initSystem() {
+const cv = this.sysCanvasRef.current, wrap = this.sysWrapRef.current;
+if (!cv || !wrap) return;
+const ctx = cv.getContext('2d');
+const state = { hover: null, w: 0, h: 0, px: 0, py: 0, flow: 0 };
+const anim = {};
+this.sysNodes.forEach(n => { anim[n.id] = { a: 0, s: 0 }; });
+
+const size = () => {
+const r = wrap.getBoundingClientRect();
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+state.w = r.width; state.h = r.height;
+cv.width = Math.max(1, Math.round(r.width * dpr));
+cv.height = Math.max(1, Math.round(r.height * dpr));
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+};
+
+const pos = (n) => {
+const padX = Math.min(84, state.w * .1), padY = 52;
+return { x: padX + n.hx * (state.w - padX * 2), y: padY + n.hy * (state.h - padY * 2) };
+};
+const boxOf = (n) => {
+ctx.font = '500 11px "JetBrains Mono", monospace';
+const w = ctx.measureText(n.label).width + 30, h = 30;
+const p = pos(n);
+return { x: p.x - w / 2, y: p.y - h / 2, w, h, cx: p.x, cy: p.y };
+};
+const byId = (id) => this.sysNodes.find(n => n.id === id);
+
+const draw = () => {
+const P = this.palette();
+const active = state.hover || this.state.sysNode;
+const lin = this.lineage(active);
+state.flow += .55;
+
+ctx.clearRect(0, 0, state.w, state.h);
+ctx.fillStyle = 'rgba(' + P.fg + ',.06)';
+for (let x = 24; x < state.w; x += 26) for (let y = 24; y < state.h; y += 26) ctx.fillRect(x, y, 1, 1);
+
+if (state.px) {
+ctx.strokeStyle = 'rgba(' + P.acc + ',.16)';
+ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(state.px, 0); ctx.lineTo(state.px, state.h); ctx.stroke();
+}
+
+const boxes = {};
+this.sysNodes.forEach(n => { boxes[n.id] = boxOf(n); });
+
+this.sysEdges.forEach(([a, b], i) => {
+const A = boxes[a], B = boxes[b];
+const on = lin.has(a) && lin.has(b);
+ctx.beginPath();
+ctx.moveTo(A.cx, A.y + A.h);
+ctx.bezierCurveTo(A.cx, A.y + A.h + 26, B.cx, B.y - 26, B.cx, B.y);
+ctx.strokeStyle = on ? 'rgba(' + P.acc + ',.6)' : 'rgba(' + P.fg + ',.16)';
+ctx.lineWidth = on ? 1.4 : 1;
+ctx.setLineDash(on ? [3, 7] : []);
+ctx.lineDashOffset = on ? -state.flow : 0;
+ctx.stroke();
+ctx.setLineDash([]);
+});
+
+this.sysNodes.forEach(n => {
+const bx = boxes[n.id], on = lin.has(n.id), isActive = n.id === active;
+const t = anim[n.id];
+t.a += ((on ? 1 : 0) - t.a) * .16;
+t.s += ((isActive ? 1 : 0) - t.s) * .18;
+const lift = t.s * 2.5;
+const r = 3;
+const x = bx.x, y = bx.y - lift, w = bx.w, h = bx.h;
+ctx.beginPath();
+ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+ctx.closePath();
+ctx.fillStyle = isActive ? 'rgba(' + P.acc + ',' + (.1 + t.s * .06) + ')' : 'rgba(' + P.bg + ',.9)';
+ctx.fill();
+ctx.strokeStyle = isActive ? P.accHex : on ? 'rgba(' + P.acc + ',' + (.22 + t.a * .35) + ')' : 'rgba(' + P.fg + ',.2)';
+ctx.lineWidth = 1;
+ctx.stroke();
+ctx.font = '500 11px "JetBrains Mono", monospace';
+ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ctx.fillStyle = isActive ? P.accHex : on ? 'rgba(' + P.fg + ',' + (.55 + t.a * .45) + ')' : 'rgba(' + P.fg + ',.45)';
+ctx.fillText(n.label, bx.cx, y + h / 2 + .5);
+if (isActive) {
+ctx.beginPath();
+ctx.arc(x + w + 7, y + h / 2, 2.2, 0, Math.PI * 2);
+ctx.fillStyle = P.accHex; ctx.fill();
+}
+});
+
+this.rafSys = requestAnimationFrame(draw);
+};
+
+const hit = (mx, my) => {
+let found = null;
+this.sysNodes.forEach(n => {
+const b = boxOf(n);
+if (mx >= b.x - 6 && mx <= b.x + b.w + 6 && my >= b.y - 8 && my <= b.y + b.h + 8) found = n.id;
+});
+return found;
+};
+
+this.sysMove = (e) => {
+const r = cv.getBoundingClientRect();
+state.px = e.clientX - r.left; state.py = e.clientY - r.top;
+const h = hit(state.px, state.py);
+state.hover = h;
+cv.style.cursor = h ? 'pointer' : 'crosshair';
+};
+this.sysLeave = () => { state.hover = null; state.px = 0; };
+this.sysClick = (e) => {
+const r = cv.getBoundingClientRect();
+const h = hit(e.clientX - r.left, e.clientY - r.top);
+if (h) this.setState({ sysNode: h });
+};
+cv.addEventListener('mousemove', this.sysMove);
+cv.addEventListener('mouseleave', this.sysLeave);
+cv.addEventListener('click', this.sysClick);
+this.sysResize = size;
+window.addEventListener('resize', size);
+size();
+if (this.reduced) { state.flow = 0; }
+draw();
+}
+
+async initCore() {
+const host = this.coreRef.current;
+if (!host || this.props.signatureObject === false) return;
+if (window.innerWidth < 900) return;
+let THREE;
+try { THREE = await import('https://esm.sh/three@0.160.0'); } catch (err) { return; }
+if (!this.coreRef.current) return;
+const mode = this.props.signature || 'mascot';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+camera.position.set(0, 0, 9.6);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setClearColor(0x000000, 0);
+host.appendChild(renderer.domElement);
+renderer.domElement.style.display = 'block';
+
+const world = new THREE.Group();
+world.scale.setScalar(.52);
+world.position.set(.55, -.85, 0);
+scene.add(world);
+
+const trash = [];
+const fillMat = new THREE.MeshBasicMaterial({ color: 0x08090A });
+const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: .62 });
+const softMat = new THREE.LineBasicMaterial({ transparent: true, opacity: .3 });
+const accMat = new THREE.MeshBasicMaterial({ color: 0xff6a1f });
+trash.push(fillMat, lineMat, softMat, accMat);
+
+// a shell = faceted solid + its own edge lines, so the creature reads as drawn, not shaded
+const shell = (geo, mat) => {
+const g = new THREE.Group();
+const edges = new THREE.EdgesGeometry(geo);
+trash.push(geo, edges);
+g.add(new THREE.Mesh(geo, fillMat));
+g.add(new THREE.LineSegments(edges, mat || lineMat));
+return g;
+};
+
+const rig = {};
+const object = new THREE.Group();
+world.add(object);
+
+if (mode === 'core') {
+const s = shell(new THREE.IcosahedronGeometry(1.5, 1));
+const inner = shell(new THREE.IcosahedronGeometry(.72, 0));
+object.add(s, inner);
+rig.spinA = s; rig.spinB = inner;
+} else {
+// ORIGINAL MASCOT — a four-legged shard creature, built from faceted primitives
+const body = shell(new THREE.IcosahedronGeometry(.8, 0));
+body.scale.set(1.12, .9, .95);
+object.add(body);
+rig.body = body;
+
+const neck = shell(new THREE.CylinderGeometry(.17, .26, .38, 6));
+neck.position.set(.6, .38, 0);
+neck.rotation.z = -.5;
+object.add(neck);
+
+const head = new THREE.Group();
+head.position.set(.86, .66, 0);
+object.add(head);
+rig.head = head;
+
+const skull = shell(new THREE.IcosahedronGeometry(.44, 0));
+skull.scale.set(1.05, 1, .92);
+head.add(skull);
+
+const snout = shell(new THREE.ConeGeometry(.18, .44, 5));
+snout.position.set(.4, -.09, 0);
+snout.rotation.z = -Math.PI / 2;
+head.add(snout);
+
+const earGeo = () => new THREE.ConeGeometry(.12, .5, 4);
+const earL = shell(earGeo());
+earL.position.set(-.08, .4, .16);
+earL.rotation.set(.3, 0, -.16);
+const earR = shell(earGeo());
+earR.position.set(-.08, .4, -.16);
+earR.rotation.set(-.3, 0, -.16);
+head.add(earL, earR);
+rig.earL = earL; rig.earR = earR;
+
+const eyeGeo = new THREE.SphereGeometry(.07, 10, 8);
+trash.push(eyeGeo);
+const eyeL = new THREE.Mesh(eyeGeo, accMat);
+eyeL.position.set(.26, .07, .17);
+const eyeR = new THREE.Mesh(eyeGeo, accMat);
+eyeR.position.set(.26, .07, -.17);
+head.add(eyeL, eyeR);
+rig.eyes = [eyeL, eyeR];
+
+rig.legs = [];
+[[.44, .26], [.44, -.26], [-.44, .26], [-.44, -.26]].forEach(([x, z], i) => {
+const hip = new THREE.Group();
+hip.position.set(x, -.5, z);
+const leg = shell(new THREE.CylinderGeometry(.085, .06, .46, 5));
+leg.position.y = -.23;
+const foot = shell(new THREE.BoxGeometry(.21, .09, .17));
+foot.position.y = -.49;
+hip.add(leg, foot);
+object.add(hip);
+rig.legs.push({ hip, phase: i * Math.PI / 2 });
+});
+
+const tail = new THREE.Group();
+tail.position.set(-.82, .16, 0);
+const tailSeg = shell(new THREE.ConeGeometry(.1, .38, 4), softMat);
+tailSeg.position.x = -.19;
+tailSeg.rotation.z = Math.PI / 2;
+tail.add(tailSeg);
+object.add(tail);
+rig.tail = tail;
+
+// ground line it hops along
+const groundGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.6, 0, 0), new THREE.Vector3(2.6, 0, 0)]);
+trash.push(groundGeo);
+const ground = new THREE.Line(groundGeo, softMat);
+ground.position.y = -1.12;
+world.add(ground);
+rig.ground = ground;
+}
+
+const size = () => {
+const r = host.getBoundingClientRect();
+if (!r.width || !r.height) return;
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.setSize(r.width, r.height, false);
+renderer.domElement.style.width = r.width + 'px';
+renderer.domElement.style.height = r.height + 'px';
+camera.aspect = r.width / r.height;
+camera.updateProjectionMatrix();
+};
+size();
+this.coreResize = size;
+window.addEventListener('resize', size);
+
+const cur = { x: 0, y: 0, s: 1, yaw: 1, sq: 0, vel: 0 };
+let lastP = 0;
+const hex = (rgbStr) => {
+const [r, g, b] = rgbStr.split(',').map(Number);
+return (r << 16) + (g << 8) + b;
+};
+
+const tick = () => {
+try {
+const P = this.palette();
+const light = this.theme === 'light';
+lineMat.color.setHex(hex(P.fg));
+softMat.color.setHex(hex(P.fg));
+fillMat.color.setHex(hex(P.bg));
+accMat.color.setHex(hex(P.acc));
+lineMat.opacity = light ? .62 : .58;
+softMat.opacity = light ? .26 : .3;
+host.style.mixBlendMode = 'normal';
+
+const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+const p = Math.min(1, Math.max(0, window.scrollY / max));
+const dp = p - lastP;
+lastP = p;
+cur.vel += (Math.abs(dp) * 90 - cur.vel) * .12;
+
+const sysCv = document.querySelector('canvas');
+let focus = 0;
+if (sysCv) {
+const r = sysCv.getBoundingClientRect();
+focus = Math.max(0, 1 - Math.abs((r.top + r.height / 2) - window.innerHeight / 2) / window.innerHeight);
+}
+
+const t = performance.now();
+const idle = this.reduced ? 0 : 1;
+
+if (mode === 'core') {
+const tx = Math.sin(p * Math.PI * 3.4) * 1.25 - focus * .5;
+const ty = Math.cos(p * Math.PI * 2.6) * .85 + focus * .2;
+const ts = 1 + focus * .26 - p * .12;
+const k = this.reduced ? 1 : .075;
+cur.x += (tx - cur.x) * k; cur.y += (ty - cur.y) * k; cur.s += (ts - cur.s) * k;
+object.position.set(cur.x, cur.y, 0);
+object.scale.setScalar(cur.s);
+object.rotation.y = p * Math.PI * 4.2 + t * .00006 * idle;
+object.rotation.x = Math.sin(p * Math.PI * 2.2) * .5;
+if (rig.spinB) { rig.spinB.rotation.y = -p * Math.PI * 7; rig.spinB.rotation.z = p * Math.PI * 3; }
+} else {
+// SECTION RELAY — it leaves with the outgoing section and arrives with the incoming one
+const secs = this.coreSections || (this.coreSections = [...document.querySelectorAll('#top, section')]);
+const mid = window.innerHeight * .45;
+let idxNow = 0;
+for (let s = 0; s < secs.length; s++) {
+const r = secs[s].getBoundingClientRect();
+if (r.top <= mid && r.bottom > mid) { idxNow = s; break; }
+}
+if (cur.sec === undefined) { cur.sec = idxNow; cur.phase = 'idle'; cur.t0 = t; }
+if (idxNow !== cur.sec) {
+cur.dir = idxNow > cur.sec ? 1 : -1;
+cur.sec = idxNow;
+cur.phase = 'exit';
+cur.t0 = t;
+}
+
+const OUT = 3.9;
+const easeOut = (u) => 1 - Math.pow(1 - u, 3);
+const easeIn = (u) => u * u;
+let tx = 0, arc = 0, run = 0;
+
+if (this.reduced) {
+cur.phase = 'idle';
+}
+
+if (cur.phase === 'exit') {
+const u = Math.min(1, (t - cur.t0) / 460);
+// runs off the side the outgoing section is leaving toward
+tx = easeIn(u) * -cur.dir * OUT;
+arc = Math.abs(Math.sin(u * Math.PI * 2.4)) * .32;
+run = 1;
+if (u >= 1) { cur.phase = 'enter'; cur.t0 = t; cur.x = cur.dir * OUT; }
+} else if (cur.phase === 'enter') {
+const u = Math.min(1, (t - cur.t0) / 620);
+// bounds back in from the opposite edge with the new section
+tx = cur.dir * OUT * (1 - easeOut(u));
+arc = Math.abs(Math.sin(u * Math.PI * 2)) * (1 - u * .45) * .9;
+run = u < .9 ? 1 : 0;
+if (u >= 1) { cur.phase = 'idle'; cur.t0 = t; }
+} else {
+// settled: breathing, a small idle hop every few seconds
+const since = (t - cur.t0) / 1000;
+const beat = since % 5.2;
+const hop = beat < .55 && since > 1.2 ? Math.sin((beat / .55) * Math.PI) : 0;
+tx = -focus * .22 + Math.sin(t * .0004) * .1;
+arc = hop * .5;
+run = 0;
+}
+
+const ty = -.28 + arc * (this.reduced ? 0 : 1) + (idle ? Math.sin(t * .0018) * .045 : 0);
+const ts = 1 + focus * .16;
+const k = this.reduced ? 1 : (cur.phase === 'idle' ? .09 : .2);
+cur.x += (tx - cur.x) * k;
+cur.y += (ty - cur.y) * (this.reduced ? 1 : .24);
+cur.s += (ts - cur.s) * .08;
+
+// faces the way it is travelling
+const moving = tx - cur.x;
+if (Math.abs(moving) > .02) cur.yaw += ((moving < 0 ? 1 : 0) - cur.yaw) * (run ? .22 : .07);
+const squash = Math.max(0, 1 - arc * 3) * (run ? .35 : Math.min(1, cur.vel * 1.4));
+cur.sq += (squash - cur.sq) * .2;
+
+object.position.set(cur.x, cur.y, 0);
+const flip = cur.yaw > .5 ? -1 : 1;
+object.rotation.y = cur.yaw * Math.PI + (this.ptr ? this.ptr.x * .16 * flip : 0);
+object.rotation.z = (-dp * 5 - run * .1) * flip;
+object.scale.set(cur.s * (1 + cur.sq * .1), cur.s * (1 - cur.sq * .14 + arc * .05), cur.s * (1 + cur.sq * .1));
+
+if (rig.head) {
+rig.head.rotation.z = -.12 + arc * .2 - run * .1;
+rig.head.rotation.y = (this.ptr && !run ? this.ptr.x * .5 : 0);
+rig.head.rotation.x = (this.ptr && !run ? this.ptr.y * .22 : 0);
+}
+if (rig.earL) {
+const sway = Math.sin(t * (run ? .012 : .004)) * (run ? .22 : .06) * idle - arc * .5;
+rig.earL.rotation.z = -.16 + sway;
+rig.earR.rotation.z = -.16 + sway * .82;
+}
+if (rig.tail) rig.tail.rotation.z = Math.sin(t * (run ? .014 : .003)) * (run ? .3 : .12) * idle + arc * .4;
+rig.legs && rig.legs.forEach(({ hip, phase }) => {
+// gallop while relaying, tuck in the air, idle shift at rest
+const gallop = run ? Math.sin(t * .022 + phase) * .55 : 0;
+hip.rotation.z = gallop + arc * (.45 + Math.sin(phase) * .2) + (!run ? Math.sin(t * .002 + phase) * .04 * idle : 0);
+});
+if (rig.eyes) rig.eyes.forEach(e => e.scale.setScalar(1 + arc * .12));
+if (rig.ground) rig.ground.material.opacity = (light ? .18 : .2) * (1 - Math.min(1, arc));
+}
+
+renderer.render(scene, camera);
+} catch (err) { /* keep the loop alive */ }
+this.rafCore = requestAnimationFrame(tick);
+};
+tick();
+requestAnimationFrame(() => { host.style.opacity = '1'; });
+this.coreDispose = () => {
+trash.forEach(o => o && o.dispose && o.dispose());
+renderer.dispose();
+};
+}
+
+initPointerCraft() {
+if (this.reduced || this.props.cursorParallax === false) return;
+
+document.querySelectorAll('[data-magnet]').forEach(el => {
+el.style.transition = 'transform 420ms cubic-bezier(.2,.9,.2,1), background 200ms ease, border-color 200ms ease, color 200ms ease';
+el.addEventListener('mousemove', (e) => {
+const r = el.getBoundingClientRect();
+const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+el.style.transition = 'transform 140ms cubic-bezier(.2,.9,.2,1), background 200ms ease, border-color 200ms ease, color 200ms ease';
+el.style.transform = 'translate3d(' + (dx * 9) + 'px,' + (dy * 6 - 2) + 'px,0)';
+});
+el.addEventListener('mouseleave', () => {
+el.style.transition = 'transform 520ms cubic-bezier(.16,1.1,.3,1), background 200ms ease, border-color 200ms ease, color 200ms ease';
+el.style.transform = 'none';
+});
+});
+
+const chip = this.chipRef.current;
+document.querySelectorAll('[data-proj]').forEach(el => {
+const slot = el.querySelector('image-slot');
+if (slot) { slot.style.transition = 'transform 700ms cubic-bezier(.2,.8,.2,1), opacity 500ms ease'; slot.style.willChange = 'transform'; }
+el.addEventListener('mouseenter', () => {
+if (slot) slot.style.transform = 'scale(1.035)';
+el.style.borderColor = 'var(--a35)';
+if (chip) chip.style.opacity = '1';
+});
+el.addEventListener('mousemove', (e) => {
+if (chip) chip.style.transform = 'translate3d(' + (e.clientX + 16) + 'px,' + (e.clientY + 16) + 'px,0) scale(1)';
+});
+el.addEventListener('mouseleave', () => {
+if (slot) slot.style.transform = 'none';
+el.style.borderColor = 'var(--l08)';
+if (chip) { chip.style.opacity = '0'; chip.style.transform += ' scale(.7)'; }
+});
+});
+}
+
+componentDidUpdate() { this.armReveals(); }
+
+armReveals() {
+if (!this.io) return;
+document.querySelectorAll('[data-reveal]:not([data-armed])').forEach((el, i) => {
+el.setAttribute('data-armed', '1');
+if (this.reduced) return;
+el.style.opacity = '0';
+el.style.transform = 'translateY(22px)';
+el.style.transition = 'opacity 620ms cubic-bezier(.2,.8,.2,1) ' + (i % 4) * 60 + 'ms, transform 720ms cubic-bezier(.2,.8,.2,1) ' + (i % 4) * 60 + 'ms';
+this.io.observe(el);
+});
+}
+
+componentWillUnmount() {
+window.removeEventListener('scroll', this.onScroll);
+window.removeEventListener('resize', this.onResize);
+window.removeEventListener('mousemove', this.onMove);
+window.removeEventListener('keydown', this.onKey);
+if (this.sysResize) window.removeEventListener('resize', this.sysResize);
+if (this.rafSys) cancelAnimationFrame(this.rafSys);
+if (this.rafCore) cancelAnimationFrame(this.rafCore);
+if (this.coreResize) window.removeEventListener('resize', this.coreResize);
+if (this.coreDispose) this.coreDispose();
+if (this.io) this.io.disconnect();
+if (this.spy) this.spy.disconnect();
+}
+
+cases = [
+{ n: '01', tag: '3D PLATFORM', title: 'Abu Dhabi in 3D — DCT interactive world map', sub: 'A real-time 3D map of Abu Dhabi in Three.js and React Three Fiber, built for the Department of Culture & Tourism (UAE government) via Create Media Group.' },
+{ n: '02', tag: 'MOBILE', title: 'Mofaic — government-grade document attestation', sub: 'A Dubai government-level platform for official business-attestation and document-verification workflows, owned end to end on iOS and Android.' },
+{ n: '03', tag: 'RAPID DELIVERY', title: 'A Dubai app, built in three weeks', sub: 'An AI chatbot paired with location discovery, delivered pixel-perfect across every screen size on a three-week timeline for NextGeni.' }
+];
+
+toggleMenu = () => {
+const open = !this.state.menuOpen;
+document.body.style.overflow = open ? 'hidden' : '';
+const b = this.menuBtnRef.current;
+if (b) b.setAttribute('aria-label', open ? 'Close index' : 'Open index');
+const l = this.menuLabelRef.current;
+if (l) l.textContent = open ? 'Close' : 'Index';
+const b1 = this.bar1Ref.current, b2 = this.bar2Ref.current;
+if (b1) b1.style.transform = open ? 'translateY(2px) rotate(45deg)' : 'none';
+if (b2) b2.style.transform = open ? 'translateY(-2px) rotate(-45deg)' : 'none';
+this.setState({ menuOpen: open });
+};
+
+closeMenu = () => {
+document.body.style.overflow = '';
+const b = this.menuBtnRef.current;
+if (b) b.setAttribute('aria-label', 'Open index');
+const l = this.menuLabelRef.current;
+if (l) l.textContent = 'Index';
+const b1 = this.bar1Ref.current, b2 = this.bar2Ref.current;
+if (b1) b1.style.transform = 'none';
+if (b2) b2.style.transform = 'none';
+this.setState({ menuOpen: false });
+};
+
+openCase = (e) => {
+e.preventDefault();
+const host = e.currentTarget;
+const i = parseInt(host.dataset.case || '0', 10);
+const r = host.getBoundingClientRect();
+const hasPoint = e.clientX || e.clientY;
+const ox = hasPoint ? ((e.clientX - r.left) / r.width) * 100 : 50;
+const oy = hasPoint ? ((e.clientY - r.top) / r.height) * 100 : 50;
+document.body.style.overflow = 'hidden';
+this.setState({ caseOpen: i, origin: (isFinite(ox) ? ox : 50) + '% ' + (isFinite(oy) ? oy : 50) + '%' });
+};
+
+closeCase = () => { document.body.style.overflow = ''; this.setState({ caseOpen: -1 }); };
+
+setBudget = (e) => this.setState({ budget: parseInt(e.target.value, 10) });
+pickNode = (e) => {
+const key = e.currentTarget.dataset.node;
+document.querySelectorAll('[data-node]').forEach(el => {
+const on = el.dataset.node === key;
+el.style.borderColor = on ? 'var(--acc)' : 'var(--l18)';
+el.style.color = on ? 'var(--acc)' : 'var(--mut)';
+el.style.background = on ? 'var(--a08)' : 'transparent';
+el.style.transform = on ? 'translateY(-2px)' : 'none';
+});
+this.setState({ sysNode: key });
+};
+
+pickGroup = (e) => {
+const i = parseInt(e.currentTarget.dataset.group, 10);
+document.querySelectorAll('[data-group]').forEach(el => {
+const on = parseInt(el.dataset.group, 10) === i;
+el.style.background = on ? 'var(--bg3)' : 'var(--bg)';
+const spans = el.querySelectorAll('span');
+if (spans[0]) spans[0].style.color = on ? 'var(--fg)' : 'var(--mut)';
+if (spans[1]) spans[1].style.color = on ? 'var(--acc)' : 'var(--dim)';
+});
+this.setState({ ecoGroup: i });
+};
+
+renderVals() {
+const b = this.state.budget;
+const split = [
+['Ingest', .12, 'Socket fan-in, backpressure aware'],
+['Reduce', .22, 'Event folding on a worker thread'],
+['Plan', .18, 'Diff against last committed frame'],
+['Paint', .34, 'Virtualised canvas, no layout thrash'],
+['Ack', .14, 'Optimistic write, server confirms']
+];
+const stages = split.map(([name, f, note]) => {
+const ms = Math.round(b * f);
+return { name, ms: ms + 'ms', note, barStyle: { height: '3px', width: Math.min(100, Math.round(f * 300)) + '%', background: b < 120 ? 'var(--acc)' : b > 700 ? 'var(--l28)' : 'var(--l55)', transition: 'width 320ms cubic-bezier(.2,.8,.2,1), background 320ms ease' } };
+});
+const verdict = b < 120 ? 'Feels instant' : b < 300 ? 'Feels direct' : b < 700 ? 'Feels loaded' : 'Feels broken';
+
+const open = this.state.caseOpen >= 0;
+const c = this.cases[this.state.caseOpen] || this.cases[0];
+const overlayStyle = {
+position: 'fixed', inset: 0, zIndex: 200, background: 'var(--bg)',
+overflowY: open ? 'auto' : 'hidden', overscrollBehavior: 'contain',
+opacity: open ? 1 : 0,
+clipPath: open ? 'circle(150% at ' + this.state.origin + ')' : 'circle(0% at ' + this.state.origin + ')',
+transition: 'clip-path 780ms cubic-bezier(.66,0,.2,1), opacity 300ms ease',
+pointerEvents: open ? 'auto' : 'none',
+visibility: open ? 'visible' : 'hidden'
+};
+
+const node = this.sysNodes.find(n => n.id === this.state.sysNode) || this.sysNodes[0];
+const nameOf = (id) => (this.sysNodes.find(n => n.id === id) || {}).label || id;
+const up = this.sysEdges.filter(([a, b]) => b === node.id).map(([a]) => nameOf(a));
+const down = this.sysEdges.filter(([a, b]) => a === node.id).map(([, b]) => nameOf(b));
+const idx = this.sysNodes.indexOf(node) + 1;
+
+const groups = [
+{ name: 'PRODUCT', items: ['React Native (Expo)', 'Next.js / React', 'TypeScript', 'Design-to-code'], note: 'Interfaces that hold up after the demo — mobile and web.' },
+{ name: '3D / ENGINEERING', items: ['Three.js / React Three Fiber', 'WebGL', 'System architecture', 'PixiJS'], note: 'The 3D layer most teams outsource — plus the engineering to ship it.' },
+{ name: 'BACKEND & INFRA', items: ['Node.js', 'Laravel · MySQL', 'Docker', 'AWS · Azure'], note: 'RESTful APIs, admin dashboards, and the infra to run them reliably.' },
+{ name: 'ALSO WORK WITH', items: ['Redux', 'GraphQL', 'Claude Code (AI-assisted workflows)', 'WordPress'], note: 'Not every framework I\'ve touched — the stack I actually reach for.' }
+];
+const g = groups[this.state.ecoGroup] || groups[0];
+
+const mOpen = !!this.state.menuOpen;
+const menuStyle = {
+position: 'fixed', inset: 0, zIndex: 150, background: 'var(--s97)',
+backdropFilter: 'blur(24px)', overflowY: 'auto',
+opacity: mOpen ? 1 : 0,
+transform: mOpen ? 'translateY(0)' : 'translateY(-12px)',
+transition: 'opacity 320ms cubic-bezier(.2,.8,.2,1), transform 420ms cubic-bezier(.2,.8,.2,1), visibility 320ms',
+pointerEvents: mOpen ? 'auto' : 'none',
+visibility: mOpen ? 'visible' : 'hidden'
+};
+
+return {
+navRef: this.navRef, progressRef: this.progressRef, navLinksRef: this.navLinksRef, heroRef: this.heroRef,
+menuBtnRef: this.menuBtnRef, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
+menuStyle, menuLabel: mOpen ? 'Close' : 'Menu',
+budget: b, setBudget: this.setBudget, stages, verdict,
+openCase: this.openCase, closeCase: this.closeCase,
+overlayStyle, caseNum: c.n, caseTag: c.tag, caseTitle: c.title, caseSub: c.sub,
+toggleTheme: this.toggleTheme, themeBtnRef: this.themeBtnRef, themeLabelRef: this.themeLabelRef, themeDotRef: this.themeDotRef,
+chipRef: this.chipRef, coreRef: this.coreRef, sysCanvasRef: this.sysCanvasRef, sysWrapRef: this.sysWrapRef, sysGridRef: this.sysGridRef,
+menuLabelRef: this.menuLabelRef, bar1Ref: this.bar1Ref, bar2Ref: this.bar2Ref,
+nodeLabel: node.label, nodeBody: node.body, nodeTags: node.tags,
+nodeIndex: (idx < 10 ? '0' : '') + idx + ' / 11',
+nodeUp: up.length ? up.join(' · ') : 'Origin',
+nodeDown: down.length ? down.join(' · ') : 'Terminal',
+pickGroup: this.pickGroup, groupName: g.name, groupItems: g.items, groupNote: g.note, groups
+};
+}
+}
+</script>
 </body>
 </html>
